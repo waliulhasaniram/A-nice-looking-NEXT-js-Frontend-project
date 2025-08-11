@@ -41,8 +41,12 @@ export const useRegisterHandler = () => {
 
       setSuccess(true);
       setRegisterData({ username: "", email: "", password: "" });
-    } catch (err: any) {
-      setError(err.message);
+    } catch (err: Error | unknown) {
+      if (err instanceof Error) {
+        setError(err.message);
+      } else {
+        setError("An unknown error occurred");
+      }
     } finally {
       setLoading(false);
     }

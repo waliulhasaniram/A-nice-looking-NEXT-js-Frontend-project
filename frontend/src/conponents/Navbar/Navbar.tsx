@@ -22,7 +22,7 @@ const Navbar = () => {
   //console.log(LoggedInUser)
   useEffect(() => {
     getUserData();
-  }, [isLoggedIn])
+  })
 
   return (
     <div>

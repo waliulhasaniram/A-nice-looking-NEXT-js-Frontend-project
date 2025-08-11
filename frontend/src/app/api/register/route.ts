@@ -26,10 +26,17 @@ export async function POST(req: NextRequest) {
     }
 
     return NextResponse.json(data, { status: 201 });
-  } catch (error: any) {
-    return NextResponse.json(
-      { message: error.message || "Something went wrong" },
-      { status: 500 }
-    );
+  } catch (error: Error | unknown) {
+    if (error instanceof Error) {
+      return NextResponse.json(
+        { message: error.message || "Something went wrong" },
+        { status: 500 }
+      );
+    } else {
+      return NextResponse.json(
+        { message: "An unknown error occurred" },
+        { status: 500 }
+      );
+    }
   }
 }

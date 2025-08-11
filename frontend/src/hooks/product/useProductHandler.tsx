@@ -76,7 +76,7 @@ export const useProductHandler = (initialParams: FilterParams = {}) => {
 
   useEffect(() => {
     fetchProducts();
-  }, [params]);
+  });
 
   const updateParams = (newParams: Partial<FilterParams>) => {
     setParams(prev => ({ ...prev, ...newParams }));
